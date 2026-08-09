@@ -62,6 +62,30 @@ const ReconciliationTable = () => {
         return <span className={`font-bold ${colorClass}`}>{val}%</span>;
       },
     },
+    {
+      accessorKey: 'priority',
+      header: 'Priority',
+      cell: info => {
+        const val = info.getValue();
+        if (val === 'NONE') return <span className="text-gray-400">-</span>;
+        
+        let colors = 'bg-gray-100 text-gray-600';
+        if (val === 'CRITICAL') colors = 'bg-red-100 text-red-700 font-bold';
+        if (val === 'HIGH') colors = 'bg-orange-100 text-orange-700 font-bold';
+        if (val === 'MEDIUM') colors = 'bg-amber-100 text-amber-700 font-bold';
+        if (val === 'LOW') colors = 'bg-blue-100 text-blue-700 font-bold';
+        
+        return <span className={`px-2 py-1 rounded text-[10px] ${colors}`}>{val}</span>;
+      },
+    },
+    {
+      accessorKey: 'age_days',
+      header: 'Age',
+      cell: info => {
+        const val = info.getValue();
+        return val ? <span className="text-gray-600">{val} Days</span> : <span className="text-gray-400">-</span>;
+      },
+    },
   ];
 
   const table = useReactTable({

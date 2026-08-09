@@ -122,7 +122,7 @@ const Dashboard = () => {
               </div>
             </div>
             <div className="flex justify-between items-end mt-4">
-              <div className="text-xs font-semibold text-amber-600">Requires AI Investigation</div>
+              <div className="text-xs font-semibold text-amber-600">Avg Age: {summary.avg_break_age} Days</div>
               <Sparkline data={sparkData3} color="#f59e0b" />
             </div>
           </div>
@@ -137,13 +137,13 @@ const Dashboard = () => {
                   <AlertTriangle size={20} />
                 </div>
                 <div>
-                  <h3 className="text-gray-500 text-xs font-semibold mb-1">Critical Breaks</h3>
-                  <div className="text-2xl font-bold text-gray-900">{summary.critical_breaks}</div>
+                  <h3 className="text-gray-500 text-xs font-semibold mb-1">Manual Effort Saved</h3>
+                  <div className="text-2xl font-bold text-gray-900">{summary.manual_hours_saved.toLocaleString()} Hrs</div>
                 </div>
               </div>
             </div>
             <div className="flex justify-between items-end mt-4 relative z-10">
-              <div className="text-xs font-semibold text-red-600">High Financial Impact</div>
+              <div className="text-xs font-semibold text-red-600">Via AI Automation</div>
               <Sparkline data={sparkData4} color="#ef4444" />
             </div>
           </div>

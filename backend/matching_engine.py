@@ -95,6 +95,21 @@ class ReconciliationEngine:
         results['confidence'] = confidences
         results['break_reason'] = reasons
         
+        # 4. Calculate KPIs (Priority and Aging)
+        def get_priority(row):
+            if row['status'] == 'MATCH': return 'NONE'
+            amt = row['lms_amount']
+            if amt > 100000: return 'CRITICAL'
+            if amt > 50000: return 'HIGH'
+            if amt > 10000: return 'MEDIUM'
+            return 'LOW'
+        
+        results['priority'] = results.apply(get_priority, axis=1)
+        
+        # Mock 'today' as 2026-08-30 so the mock data (Aug 1 - Aug 28) has age
+        results['age_days'] = (pd.to_datetime('2026-08-30') - pd.to_datetime(results['transaction_date'])).dt.days
+
+        
         # Clean up NaNs
         results = results.fillna({
             'bank_amount': 0.0,
@@ -116,17 +131,24 @@ class ReconciliationEngine:
         breaks = total - matched
         auto_recon_pct = round((matched / total) * 100, 1)
         
-        critical_breaks = len(self.results[(self.results['status'] == 'BREAK') & (self.results['lms_amount'] > 100000)])
+        manual_hours = breaks * 0.5  # Assume 30 mins saved per break via AI
+        
+        if breaks > 0:
+            avg_age = int(self.results[self.results['status'] == 'BREAK']['age_days'].mean())
+        else:
+            avg_age = 0
         
         return {
             "total_transactions": total,
             "matched": matched,
             "unmatched": breaks,
             "auto_reconciled_pct": auto_recon_pct,
-            "critical_breaks": critical_breaks,
-            "high_priority": int(breaks * 0.4), # Mock distribution for UI
-            "medium_priority": int(breaks * 0.4),
-            "low_priority": breaks - int(breaks * 0.4) * 2
+            "critical_breaks": len(self.results[self.results['priority'] == 'CRITICAL']),
+            "high_priority": len(self.results[self.results['priority'] == 'HIGH']),
+            "medium_priority": len(self.results[self.results['priority'] == 'MEDIUM']),
+            "low_priority": len(self.results[self.results['priority'] == 'LOW']),
+            "manual_hours_saved": int(manual_hours),
+            "avg_break_age": avg_age
         }
 
 if __name__ == "__main__":

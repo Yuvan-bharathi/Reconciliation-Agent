@@ -36,6 +36,13 @@ const BreakInvestigation = () => {
     }, 1500);
   };
 
+  const handleApprove = () => {
+    alert(`Success: Case created and assigned for ${selectedBreak.transaction_id}`);
+    setBreaks(prev => prev.filter(b => b.transaction_id !== selectedBreak.transaction_id));
+    setAiAnalysis(null);
+    setSelectedBreak(null);
+  };
+
   const getConfidenceColor = (score) => {
     if (score >= 95) return 'text-emerald-700 bg-emerald-100 border-emerald-200';
     if (score >= 85) return 'text-amber-700 bg-amber-100 border-amber-200';
@@ -184,10 +191,14 @@ const BreakInvestigation = () => {
               </div>
               
               <div className="bg-gray-50 px-6 py-4 flex justify-end gap-3 border-t border-gray-200">
-                <button className="px-4 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:text-gray-900 bg-white border border-gray-300 shadow-sm hover:bg-gray-50 transition-colors">
+                <button 
+                  onClick={() => alert('Break rejected.')}
+                  className="px-4 py-2 rounded-lg text-sm font-semibold text-gray-600 hover:text-gray-900 bg-white border border-gray-300 shadow-sm hover:bg-gray-50 transition-colors">
                   Reject
                 </button>
-                <button className="px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                <button 
+                  onClick={handleApprove}
+                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md hover:shadow-lg transition-all flex items-center gap-2">
                   <CheckCircle size={16} /> Approve & Create Case
                 </button>
               </div>
