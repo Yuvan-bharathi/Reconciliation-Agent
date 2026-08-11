@@ -102,6 +102,52 @@ def generate_mock_data(num_records=5000):
     print(f"LMS: {len(df_lms)} records")
     print(f"Bank: {len(df_bank)} records")
     print(f"Ledger: {len(df_ledger)} records")
+    
+    # Generate data for the 6 new agents
+    
+    # 1. Fund Raising
+    df_fund = pd.DataFrame([
+        {"id": "FR-001", "documentName": "Q3 2026 Investor Pack", "status": "Drafting", "requiredMetrics": "EBITDA, Net Debt, Liquidity Ratio", "lastUpdated": "2026-08-09", "completeness": 75},
+        {"id": "FR-002", "documentName": "Term Loan Renewal Covenants", "status": "Pending Review", "requiredMetrics": "DSCR, Leverage Ratio", "lastUpdated": "2026-08-08", "completeness": 100}
+    ])
+    df_fund.to_csv(os.path.join(data_dir, "fund_raising.csv"), index=False)
+    
+    # 2. Cash Flow
+    df_cash = pd.DataFrame([
+        {"id": "CF-WK1", "period": "Week 1", "expectedInflow": 1200000, "expectedOutflow": 800000, "actualInflow": 1150000, "actualOutflow": 850000, "buffer": 300000},
+        {"id": "CF-WK2", "period": "Week 2", "expectedInflow": 1500000, "expectedOutflow": 1200000, "actualInflow": 0, "actualOutflow": 0, "buffer": 300000}
+    ])
+    df_cash.to_csv(os.path.join(data_dir, "cash_flow.csv"), index=False)
+    
+    # 3. Cost Optimization
+    df_opt = pd.DataFrame([
+        {"id": "OPT-1", "scenario": "Current Mix", "termLoansPct": 40, "ncdPct": 30, "securitizationPct": 30, "blendedCost": 8.5},
+        {"id": "OPT-2", "scenario": "AI Recommended Mix", "termLoansPct": 30, "ncdPct": 20, "securitizationPct": 50, "blendedCost": 7.8}
+    ])
+    df_opt.to_csv(os.path.join(data_dir, "cost_optimization.csv"), index=False)
+    
+    # 4. Expense Anomalies
+    df_exp = pd.DataFrame([
+        {"id": "EXP-8891", "vendor": "TechSolutions Inc", "branch": "NorthWest", "amount": 45000, "historicalAvg": 12000, "reason": "375% spike vs historical avg", "flagged": True},
+        {"id": "EXP-8892", "vendor": "OfficeMax", "branch": "HQ", "amount": 1200, "historicalAvg": 1100, "reason": "Normal variance", "flagged": False}
+    ])
+    df_exp.to_csv(os.path.join(data_dir, "expense_anomalies.csv"), index=False)
+    
+    # 5. NPA Forecast
+    df_npa = pd.DataFrame([
+        {"id": "NPA-Q3", "segment": "Retail", "currentNPA": "2.1%", "forecastedNPA": "2.8%", "eclProvisionReq": 4500000, "status": "Alert"},
+        {"id": "NPA-Q3-SME", "segment": "SME", "currentNPA": "4.5%", "forecastedNPA": "4.2%", "eclProvisionReq": 12000000, "status": "Stable"}
+    ])
+    df_npa.to_csv(os.path.join(data_dir, "npa_forecast.csv"), index=False)
+    
+    # 6. Investor Reporting
+    df_inv = pd.DataFrame([
+        {"id": "REP-Q3", "metric": "AUM Growth", "value": "12% YoY", "previousQuarter": "10% YoY", "aiDraft": "AUM grew robustly by 12% YoY, driven by strong retail disbursements in Tier 2 markets."},
+        {"id": "REP-Q3-GNPA", "metric": "Gross NPA", "value": "2.4%", "previousQuarter": "2.7%", "aiDraft": "Asset quality improved significantly, with GNPA dropping 30 bps to 2.4%, reflecting tightening collection efficiencies."}
+    ])
+    df_inv.to_csv(os.path.join(data_dir, "investor_reporting.csv"), index=False)
+    
+    print("Generated CSVs for all 6 new AI Agents.")
 
 if __name__ == "__main__":
     generate_mock_data()

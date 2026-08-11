@@ -69,11 +69,67 @@ class ReconciliationAgent:
             return result
             
         except Exception as e:
-            print(f"Error calling LLM: {e}")
-            # Fallback mock response in case of API failure
+            print(f"Error parsing JSON: {e}")
             return {
                 "root_cause": "API Error",
                 "explanation": f"The AI agent encountered an error while analyzing this transaction. Error: {str(e)}",
-                "confidence": 0,
-                "recommendation": "Manual investigation required. Please verify API configuration."
+                "recommendation": "Manual investigation required. Please verify API configuration.",
+                "confidence": 0
             }
+
+    def analyze_fund_raising(self, data: dict) -> dict:
+        prompt = f"""You are an elite Fund-Raising AI Assistant for a Treasury team.
+        Analyze this document data pack requirement: {json.dumps(data)}
+        Generate a summary of completeness, missing metrics, and a recommendation.
+        Return ONLY a JSON object: {{"completeness_summary": "...", "missing_items": ["..."], "recommendation": "..."}}"""
+        return self._call_llm(prompt)
+
+    def analyze_cash_flow(self, data: dict) -> dict:
+        prompt = f"""You are an elite Treasury Cash Flow AI.
+        Analyze this cash flow period: {json.dumps(data)}
+        Identify liquidity risks, causes for variance (if any), and recommend actions (e.g. sweep funds, draw down credit).
+        Return ONLY a JSON object: {{"risk_level": "High|Medium|Low", "variance_analysis": "...", "recommendation": "..."}}"""
+        return self._call_llm(prompt)
+
+    def optimize_cost_of_funds(self, current: dict, alternative: dict) -> dict:
+        prompt = f"""You are a Treasury AI optimizing Cost of Funds.
+        Current Mix: {json.dumps(current)}
+        Alternative Mix: {json.dumps(alternative)}
+        Compare the blended cost, refinancing risk, and provide a strategic recommendation.
+        Return ONLY a JSON object: {{"savings_analysis": "...", "risk_assessment": "...", "strategic_recommendation": "..."}}"""
+        return self._call_llm(prompt)
+
+    def detect_expense_anomaly(self, data: dict) -> dict:
+        prompt = f"""You are a Finance AI detecting expense anomalies.
+        Analyze this flagged expense: {json.dumps(data)}
+        Assess the likelihood of leakage/fraud vs normal variance, and recommend next steps.
+        Return ONLY a JSON object: {{"anomaly_score": "0-100", "assessment": "...", "action_plan": "..."}}"""
+        return self._call_llm(prompt)
+
+    def forecast_npa(self, data: dict) -> dict:
+        prompt = f"""You are a Risk & Provisioning AI.
+        Analyze this NPA/ECL forecast data: {json.dumps(data)}
+        Summarize the portfolio risk trajectory and the impact on capital planning.
+        Return ONLY a JSON object: {{"risk_trajectory": "...", "capital_impact": "...", "mitigation_strategy": "..."}}"""
+        return self._call_llm(prompt)
+
+    def draft_investor_report(self, data: dict) -> dict:
+        prompt = f"""You are an Investor Relations AI.
+        Analyze this financial metric: {json.dumps(data)}
+        Generate a professional, polished 2-sentence commentary suitable for a Board Deck or Investor Presentation.
+        Return ONLY a JSON object: {{"draft_commentary": "...", "key_highlight": "..."}}"""
+        return self._call_llm(prompt)
+
+    def _call_llm(self, prompt: str) -> dict:
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0.1,
+                response_format={"type": "json_object"}
+            )
+            content = response.choices[0].message.content
+            return json.loads(content)
+        except Exception as e:
+            print(f"Error parsing JSON from LLM: {e}")
+            return {"error": str(e), "message": "Failed to generate AI response."}

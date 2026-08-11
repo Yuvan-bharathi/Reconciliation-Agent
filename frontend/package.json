@@ -17,6 +17,7 @@
     "@tanstack/react-table": "^8.21.3",
     "@vitejs/plugin-react": "^6.0.5",
     "clsx": "^2.1.1",
+    "firebase": "^12.17.1",
     "framer-motion": "^13.0.0",
     "lucide-react": "^1.30.0",
     "react": "^19.2.8",

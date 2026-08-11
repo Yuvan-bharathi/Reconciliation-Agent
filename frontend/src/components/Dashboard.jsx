@@ -6,6 +6,7 @@ import {
   FileText, CheckCircle, ClipboardList, AlertTriangle, Sparkles, ChevronDown, Bot, ArrowRight
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { seedDatabase } from '../seedData';
 
 const API_URL = 'http://localhost:8000/api';
 
@@ -61,9 +62,14 @@ const Dashboard = () => {
             <p className="text-gray-500 text-sm mt-0.5">Real-time overview of your transaction matching and AI break analysis.</p>
           </div>
         </div>
-        <button className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-5 py-2.5 rounded-lg font-semibold shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2">
-          <Sparkles size={18} /> Run Reconciliation
-        </button>
+        <div className="flex gap-2">
+          <button onClick={seedDatabase} className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2.5 rounded-lg font-semibold border border-gray-200 transition-all text-sm">
+            Seed Firebase
+          </button>
+          <button className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-5 py-2.5 rounded-lg font-semibold shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2">
+            <Sparkles size={18} /> Run Reconciliation
+          </button>
+        </div>
       </div>
 
       {/* KPI Cards */}

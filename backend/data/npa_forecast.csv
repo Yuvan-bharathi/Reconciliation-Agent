@@ -1,0 +1,3 @@
+id,segment,currentNPA,forecastedNPA,eclProvisionReq,status
+NPA-Q3,Retail,2.1%,2.8%,4500000,Alert
+NPA-Q3-SME,SME,4.5%,4.2%,12000000,Stable

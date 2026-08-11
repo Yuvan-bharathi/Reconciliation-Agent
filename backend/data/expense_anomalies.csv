@@ -1,0 +1,3 @@
+id,vendor,branch,amount,historicalAvg,reason,flagged
+EXP-8891,TechSolutions Inc,NorthWest,45000,12000,375% spike vs historical avg,True
+EXP-8892,OfficeMax,HQ,1200,1100,Normal variance,False

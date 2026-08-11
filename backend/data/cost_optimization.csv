@@ -1,0 +1,3 @@
+id,scenario,termLoansPct,ncdPct,securitizationPct,blendedCost
+OPT-1,Current Mix,40,30,30,8.5
+OPT-2,AI Recommended Mix,30,20,50,7.8
